@@ -340,6 +340,8 @@
     border-radius: var(--radius-md);
     cursor: pointer;
     transition: background 0.15s ease, border-color 0.15s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
   .option:hover { background: var(--color-surface); border-color: var(--color-text-muted); }
   .option input[type="radio"], .option input[type="checkbox"] {
@@ -349,6 +351,7 @@
     accent-color: var(--color-accent);
     width: 16px;
     height: 16px;
+    pointer-events: none;
   }
   .option label {
     flex: 1;
@@ -356,6 +359,7 @@
     font-size: 15px;
     line-height: 1.5;
     color: var(--color-text-primary);
+    pointer-events: none;
   }
   .option.selected { background: var(--color-surface); border-color: var(--color-text-primary); }
 
@@ -398,14 +402,35 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 10px;
+    padding: 10px 12px;
     cursor: pointer;
     border-radius: var(--radius-sm);
-    transition: background 0.15s ease;
+    transition: background 0.15s ease, border-color 0.15s ease;
+    border: 1.5px solid transparent;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
   .checkbox-item:hover { background: var(--color-surface); }
-  .checkbox-item input { cursor: pointer; accent-color: var(--color-accent); width: 14px; height: 14px; }
-  .checkbox-item label { cursor: pointer; font-size: 13px; color: var(--color-text-primary); }
+  .checkbox-item.selected {
+    background: var(--color-surface);
+    border-color: var(--color-text-primary);
+  }
+  .checkbox-item input {
+    cursor: pointer;
+    accent-color: var(--color-accent);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+  .checkbox-item label {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--color-text-primary);
+    flex: 1;
+    line-height: 1.3;
+    pointer-events: none;
+  }
   .checkbox-counter {
     margin-top: var(--space-sm);
     font-size: 12px;
@@ -1091,9 +1116,9 @@ function renderRadioQuestion(q) {
   q.options.forEach((opt, i) => {
     const checked = respostas[q.id] === opt ? 'checked' : '';
     const sel = respostas[q.id] === opt ? 'selected' : '';
-    html += `<div class="option ${sel}" onclick="document.getElementById('${q.id}-opt-${i}').click()">
-      <input type="radio" name="${q.id}" id="${q.id}-opt-${i}" value="${escapeAttr(opt)}" ${checked} onchange="handleRadio('${q.id}', this)">
-      <label for="${q.id}-opt-${i}">${opt}</label>
+    html += `<div class="option ${sel}" data-qid="${q.id}" data-value="${escapeAttr(opt)}" onclick="selectRadio(this)">
+      <input type="radio" name="${q.id}" id="${q.id}-opt-${i}" value="${escapeAttr(opt)}" ${checked} tabindex="-1">
+      <label>${opt}</label>
     </div>`;
   });
   if (q.other) {
@@ -1102,12 +1127,12 @@ function renderRadioQuestion(q) {
     const checkedOther = respostas[q.id] === '__outra__' ? 'checked' : '';
     const selOther = respostas[q.id] === '__outra__' ? 'selected' : '';
     const showInput = respostas[q.id] === '__outra__' ? 'show' : '';
-    html += `<div class="option ${selOther}" onclick="document.getElementById('${q.id}-opt-outra').click()">
-      <input type="radio" name="${q.id}" id="${q.id}-opt-outra" value="__outra__" ${checkedOther} onchange="handleRadio('${q.id}', this)">
-      <label for="${q.id}-opt-outra">Outra — descreva:</label>
+    html += `<div class="option ${selOther}" data-qid="${q.id}" data-value="__outra__" onclick="selectRadio(this)">
+      <input type="radio" name="${q.id}" id="${q.id}-opt-outra" value="__outra__" ${checkedOther} tabindex="-1">
+      <label>Outra — descreva:</label>
     </div>
     <div class="other-input ${showInput}" id="${q.id}-other-wrap">
-      <input type="text" placeholder="Descreva..." value="${escapeAttr(otherVal)}" oninput="setResposta('${otherKey}', this.value)">
+      <input type="text" placeholder="Descreva..." value="${escapeAttr(otherVal)}" oninput="setResposta('${otherKey}', this.value)" onclick="event.stopPropagation()">
     </div>`;
   }
   html += `</div></div>`;
@@ -1143,16 +1168,22 @@ function renderQuestions(arr) {
   }).join('');
 }
 
-function handleRadio(id, el) {
-  setResposta(id, el.value);
-  // Atualizar visual
-  document.querySelectorAll(`input[name="${id}"]`).forEach(input => {
-    input.closest('.option').classList.toggle('selected', input.checked);
+function selectRadio(optionEl) {
+  const qid = optionEl.dataset.qid;
+  const value = optionEl.dataset.value;
+  setResposta(qid, value);
+  // Atualizar visual + radios (escapa pontos no seletor com CSS.escape)
+  const safeQid = (window.CSS && CSS.escape) ? CSS.escape(qid) : qid.replace(/\./g, '\\.');
+  document.querySelectorAll(`.option[data-qid="${safeQid}"]`).forEach(opt => {
+    const isThis = opt.dataset.value === value;
+    opt.classList.toggle('selected', isThis);
+    const input = opt.querySelector('input[type="radio"]');
+    if (input) input.checked = isThis;
   });
   // Outra
-  const otherWrap = document.getElementById(id + '-other-wrap');
+  const otherWrap = document.getElementById(qid + '-other-wrap');
   if (otherWrap) {
-    otherWrap.classList.toggle('show', el.value === '__outra__');
+    otherWrap.classList.toggle('show', value === '__outra__');
   }
 }
 
@@ -1167,9 +1198,9 @@ function renderPair(p) {
   choices.forEach((c, i) => {
     const checked = respostas[choiceKey] === c ? 'checked' : '';
     const sel = respostas[choiceKey] === c ? 'selected' : '';
-    optionsHtml += `<div class="option ${sel}" onclick="document.getElementById('${choiceKey}-${i}').click()">
-      <input type="radio" name="${choiceKey}" id="${choiceKey}-${i}" value="${c}" ${checked} onchange="handleRadio('${choiceKey}', this)">
-      <label for="${choiceKey}-${i}">${c}</label>
+    optionsHtml += `<div class="option ${sel}" data-qid="${choiceKey}" data-value="${escapeAttr(c)}" onclick="selectRadio(this)">
+      <input type="radio" name="${choiceKey}" id="${choiceKey}-${i}" value="${escapeAttr(c)}" ${checked} tabindex="-1">
+      <label>${c}</label>
     </div>`;
   });
 
@@ -1212,22 +1243,29 @@ function renderVocabulario(id, words, maxSel) {
   const selected = respostas[key] || [];
   let html = `<div class="checkbox-grid">`;
   words.forEach((w, i) => {
-    const checked = selected.includes(w) ? 'checked' : '';
-    html += `<div class="checkbox-item" onclick="document.getElementById('${key}-${i}').click()">
-      <input type="checkbox" id="${key}-${i}" value="${escapeAttr(w)}" ${checked} onchange="handleCheckbox('${key}', this, ${maxSel})">
-      <label for="${key}-${i}">${w}</label>
+    const isSel = selected.includes(w);
+    const checked = isSel ? 'checked' : '';
+    const selClass = isSel ? 'selected' : '';
+    html += `<div class="checkbox-item ${selClass}" data-key="${key}" data-value="${escapeAttr(w)}" data-max="${maxSel}" onclick="toggleVocab(this)">
+      <input type="checkbox" id="${key}-${i}" value="${escapeAttr(w)}" ${checked} tabindex="-1">
+      <label>${w}</label>
     </div>`;
   });
   html += `</div><div class="checkbox-counter" id="${key}-counter">${selected.length} de ${maxSel} selecionadas</div>`;
   return html;
 }
 
-function handleCheckbox(key, el, max) {
+function toggleVocab(itemEl) {
+  const key = itemEl.dataset.key;
+  const value = itemEl.dataset.value;
+  const max = parseInt(itemEl.dataset.max, 10);
   let arr = respostas[key] || [];
-  if (el.checked) {
+  const isCurrentlySelected = arr.includes(value);
+  const counter = document.getElementById(key + '-counter');
+
+  if (!isCurrentlySelected) {
+    // tentando adicionar
     if (arr.length >= max) {
-      el.checked = false;
-      const counter = document.getElementById(key + '-counter');
       counter.classList.add('warning');
       counter.textContent = `Máximo de ${max} atingido. Desmarque uma antes de adicionar.`;
       setTimeout(() => {
@@ -1236,12 +1274,17 @@ function handleCheckbox(key, el, max) {
       }, 2000);
       return;
     }
-    arr.push(el.value);
+    arr.push(value);
+    itemEl.classList.add('selected');
+    itemEl.querySelector('input').checked = true;
   } else {
-    arr = arr.filter(x => x !== el.value);
+    // removendo
+    arr = arr.filter(x => x !== value);
+    itemEl.classList.remove('selected');
+    itemEl.querySelector('input').checked = false;
   }
   setResposta(key, arr);
-  document.getElementById(key + '-counter').textContent = `${arr.length} de ${max} selecionadas`;
+  counter.textContent = `${arr.length} de ${max} selecionadas`;
 }
 
 // BLOCO 6 — Materiais
