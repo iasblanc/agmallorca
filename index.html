@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Diagnóstico de Linguagem Visual — AG Mallorca">
+<title>AG Mallorca · Diagnóstico de Linguagem Visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bg: #F5F2EC;
+    --color-surface: #EDE9E0;
+    --color-text-primary: #1A1915;
+    --color-text-secondary: #5C5850;
+    --color-text-muted: #9C988E;
+    --color-accent: #2D2B26;
+    --color-cta: #1A1915;
+    --color-cta-text: #F5F2EC;
+    --color-border: #D8D3C8;
+    --color-overlay: rgba(26,25,21,0.06);
+    --color-lado-a: #8B6F47;
+    --color-lado-b: #5C8B5C;
+    --color-success: #4A6B4A;
+    --color-warning: #C8965F;
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 40px;
+    --space-2xl: 64px;
+    --space-3xl: 96px;
+    --space-4xl: 128px;
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-pill: 100px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ========== LAYOUT ========== */
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: var(--space-2xl) var(--space-xl);
+  }
+
+  /* ========== TIPOGRAFIA ========== */
+  .overline {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-lg);
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-md);
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-sm);
+  }
+  p { color: var(--color-text-secondary); margin-bottom: var(--space-md); }
+  .lead {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+  }
+  .small { font-size: 13px; color: var(--color-text-muted); }
+  em { font-style: italic; }
+
+  /* ========== CAPA ========== */
+  .cover {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-2xl) var(--space-xl);
+  }
+  .cover .overline { margin-bottom: var(--space-2xl); font-size: 13px; letter-spacing: 0.25em; }
+  .cover h1 { font-size: 64px; margin-bottom: var(--space-lg); }
+  .cover .subtitle {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+    max-width: 540px;
+    margin-bottom: var(--space-3xl);
+    line-height: 1.4;
+  }
+  .cover .meta {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    margin-top: var(--space-2xl);
+  }
+  .cover .meta .name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-xs);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* ========== INSTRUÇÕES ========== */
+  .instructions {
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-3xl);
+    padding-bottom: var(--space-2xl);
+  }
+  .instructions p { font-size: 17px; line-height: 1.7; }
+  .instructions ul {
+    list-style: none;
+    margin: var(--space-lg) 0;
+  }
+  .instructions ul li {
+    color: var(--color-text-secondary);
+    padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+    position: relative;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .instructions ul li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    font-size: 30px;
+    line-height: 1;
+    color: var(--color-text-muted);
+    top: 4px;
+  }
+  .callout {
+    background: var(--color-surface);
+    border-left: 3px solid var(--color-accent);
+    padding: var(--space-lg) var(--space-xl);
+    margin: var(--space-xl) 0;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+  .callout p {
+    font-style: italic;
+    color: var(--color-text-primary);
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ========== ESTRUTURA / TOC ========== */
+  .toc {
+    background: var(--color-surface);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    margin: var(--space-2xl) 0;
+  }
+  .toc h4 {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+  }
+  .toc-session {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--color-text-primary);
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-sm);
+  }
+  .toc-session:first-of-type { margin-top: 0; }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 14px;
+  }
+  .toc-item .num { color: var(--color-accent); font-weight: 500; min-width: 60px; }
+  .toc-item .title { color: var(--color-text-secondary); flex: 1; }
+  .toc-item .time { color: var(--color-text-muted); font-size: 12px; }
+  .toc-pause {
+    text-align: center;
+    padding: var(--space-md) 0;
+    color: var(--color-text-muted);
+    font-style: italic;
+    letter-spacing: 0.1em;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  /* ========== CTA START ========== */
+  .start-cta {
+    text-align: center;
+    padding: var(--space-2xl) 0;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-cta);
+    color: var(--color-cta-text);
+    padding: 16px 36px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--color-text-primary);
+    padding: 14px 32px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid var(--color-border);
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+  }
+  .btn-secondary:hover { border-color: var(--color-text-primary); }
+
+  /* ========== BLOCO / SECTION ========== */
+  .block { display: none; padding: var(--space-2xl) 0; }
+  .block.active { display: block; }
+  .block-header {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-lg);
+    margin-bottom: var(--space-2xl);
+  }
+  .block-header .label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-sm);
+  }
+  .block-header .desc {
+    font-style: italic;
+    color: var(--color-text-secondary);
+    margin-top: var(--space-md);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ========== PERGUNTAS ========== */
+  .question {
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .question:last-child { border-bottom: none; }
+  .question-num {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-accent);
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-sm);
+  }
+  .question-text {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-sm);
+  }
+  .question-hint {
+    font-style: italic;
+    font-size: 13px;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+  }
+
+  /* ========== INPUTS ========== */
+  .options { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    padding: 14px 18px;
+    background: var(--color-bg);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .option:hover { background: var(--color-surface); border-color: var(--color-text-muted); }
+  .option input[type="radio"], .option input[type="checkbox"] {
+    margin-top: 4px;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: var(--color-accent);
+    width: 16px;
+    height: 16px;
+  }
+  .option label {
+    flex: 1;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-text-primary);
+  }
+  .option.selected { background: var(--color-surface); border-color: var(--color-text-primary); }
+
+  textarea, input[type="text"] {
+    width: 100%;
+    background: var(--color-bg);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--color-text-primary);
+    transition: border-color 0.15s ease;
+    resize: vertical;
+    line-height: 1.6;
+  }
+  textarea { min-height: 100px; }
+  textarea:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--color-text-primary);
+  }
+  textarea::placeholder, input[type="text"]::placeholder {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+  .other-input { margin-top: var(--space-sm); display: none; }
+  .other-input.show { display: block; }
+
+  /* ========== CHECKBOXES TABELA (Bloco 3) ========== */
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-sm);
+    background: var(--color-bg);
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: background 0.15s ease;
+  }
+  .checkbox-item:hover { background: var(--color-surface); }
+  .checkbox-item input { cursor: pointer; accent-color: var(--color-accent); width: 14px; height: 14px; }
+  .checkbox-item label { cursor: pointer; font-size: 13px; color: var(--color-text-primary); }
+  .checkbox-counter {
+    margin-top: var(--space-sm);
+    font-size: 12px;
+    color: var(--color-text-muted);
+    text-align: right;
+    font-style: italic;
+  }
+  .checkbox-counter.warning { color: var(--color-warning); font-weight: 500; }
+
+  /* ========== PARES DE IMAGENS (Bloco 2) ========== */
+  .pair {
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .pair-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: var(--space-md);
+  }
+  .pair-num {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .pair-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+  .pair-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+  .pair-side {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    background: var(--color-surface);
+  }
+  .pair-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .pair-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--color-lado-a);
+    color: white;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+  }
+  .pair-side.lado-b .pair-tag { background: var(--color-lado-b); }
+  .pair-desc {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-top: 8px;
+    padding: 0 4px;
+  }
+  .pair-desc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+
+  /* ========== MATRIX MATERIAIS (Bloco 6) ========== */
+  .material-cat-title {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-top: var(--space-2xl);
+    margin-bottom: var(--space-md);
+  }
+  .material-cat-title:first-child { margin-top: 0; }
+  .material-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--space-lg);
+  }
+  .material-table thead th {
+    text-align: center;
+    padding: 12px 6px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .material-table thead th:first-child {
+    text-align: left;
+    padding-left: 12px;
+  }
+  .material-table tbody td {
+    padding: 12px 6px;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .material-table tbody td:first-child {
+    text-align: left;
+    padding-left: 12px;
+    font-size: 14px;
+    color: var(--color-text-primary);
+    line-height: 1.4;
+  }
+  .material-table input[type="radio"] {
+    cursor: pointer;
+    accent-color: var(--color-accent);
+    width: 16px;
+    height: 16px;
+  }
+  .material-table tbody tr:hover { background: var(--color-surface); }
+
+  /* ========== TRANSIÇÃO ENTRE SESSÕES ========== */
+  .pause-screen {
+    text-align: center;
+    padding: var(--space-4xl) var(--space-lg);
+  }
+  .pause-screen h2 {
+    font-style: italic;
+    color: var(--color-text-primary);
+    font-size: 48px;
+    margin-bottom: var(--space-lg);
+  }
+  .pause-screen p {
+    max-width: 480px;
+    margin: 0 auto var(--space-md);
+    font-size: 16px;
+  }
+
+  /* ========== TELA FINAL ========== */
+  .final-screen {
+    text-align: center;
+    padding: var(--space-4xl) var(--space-lg);
+  }
+  .final-screen h2 {
+    font-style: italic;
+    margin-bottom: var(--space-xl);
+  }
+  .final-screen .actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-2xl);
+  }
+  .final-instructions {
+    background: var(--color-surface);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    max-width: 540px;
+    margin: var(--space-xl) auto;
+    text-align: left;
+  }
+  .final-instructions h4 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    margin-bottom: var(--space-sm);
+  }
+  .final-instructions p { font-size: 14px; margin-bottom: var(--space-sm); }
+
+  /* ========== NAVEGAÇÃO ========== */
+  .nav-bar {
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-md) var(--space-xl);
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    z-index: 10;
+    backdrop-filter: blur(8px);
+  }
+  .nav-bar.active { display: flex; }
+  .nav-bar .progress-info {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+  }
+  .nav-bar .progress-info .block-name {
+    color: var(--color-text-primary);
+    font-weight: 500;
+    font-family: var(--font-display);
+    font-style: italic;
+    margin-top: 2px;
+    font-size: 14px;
+  }
+  .progress-bar-wrap {
+    width: 100%;
+    height: 2px;
+    background: var(--color-border);
+    margin-top: 6px;
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--color-accent);
+    transition: width 0.3s ease;
+  }
+  .btn-nav {
+    background: transparent;
+    border: 1.5px solid var(--color-border);
+    color: var(--color-text-primary);
+    padding: 10px 22px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-nav:hover:not(:disabled) { border-color: var(--color-text-primary); }
+  .btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+  .btn-nav.next { background: var(--color-cta); color: var(--color-cta-text); border-color: var(--color-cta); }
+  .btn-nav.next:hover:not(:disabled) { opacity: 0.85; }
+
+  /* ========== AUTO-SAVE INDICATOR ========== */
+  .autosave {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    color: var(--color-text-muted);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 100;
+    font-style: italic;
+    letter-spacing: 0.05em;
+  }
+  .autosave.show { opacity: 1; }
+  .autosave::before { content: '✓ '; color: var(--color-success); }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    .page { padding: var(--space-lg) var(--space-md); }
+    .cover { padding: var(--space-xl) var(--space-md); min-height: 80vh; }
+    .cover h1 { font-size: 42px; }
+    .cover .subtitle { font-size: 18px; }
+    h1 { font-size: 36px; }
+    h2 { font-size: 28px; }
+    .question-text { font-size: 18px; }
+    .pair-images { grid-template-columns: 1fr; }
+    .pair-desc-grid { grid-template-columns: 1fr; }
+    .pair-side { aspect-ratio: 4/3; }
+    .checkbox-grid { grid-template-columns: repeat(2, 1fr); }
+    .material-table { font-size: 12px; }
+    .material-table tbody td:first-child { font-size: 12px; }
+    .material-table thead th { font-size: 9px; padding: 8px 2px; }
+    .material-table tbody td { padding: 8px 4px; }
+    .nav-bar { padding: var(--space-sm) var(--space-md); }
+    .btn-nav { padding: 8px 16px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- AUTO-SAVE INDICATOR -->
+<div class="autosave" id="autosave">Respostas salvas</div>
+
+<div class="page" id="page">
+
+  <!-- ============ CAPA ============ -->
+  <section class="block active" id="block-cover">
+    <div class="cover">
+      <div class="overline">AG MALLORCA</div>
+      <h1>Diagnóstico de<br>Linguagem Visual</h1>
+      <p class="subtitle">Um questionário para definir, com precisão,<br>a linguagem estética da AG Mallorca.</p>
+      <div class="meta">
+        <div class="name">Para Gizelle</div>
+        <div>Documento de trabalho interno · 2026</div>
+      </div>
+    </div>
+
+    <div class="instructions">
+      <h2>Antes de começar</h2>
+      <p class="lead">Esse questionário existe por um motivo simples: a AG Mallorca está num momento de virada. Queremos definir, com precisão, a linguagem estética que vai orientar o escritório nos próximos cinco a dez anos — e essa linguagem só pode nascer de você.</p>
+      <p class="lead">Não é um formulário. É um espelho. Cada pergunta foi pensada para que, ao responder, você se reconheça com mais clareza — e para que a marca AG Mallorca possa ser construída em cima do que você sente de verdade, não do que o mercado espera que você sinta.</p>
+
+      <div class="overline" style="margin-top:64px">Como responder</div>
+      <div class="callout">
+        <p>Responda com instinto, não com estratégia. Não há resposta certa. A pergunta sempre é: o que você, Gizelle, sente — não o que você acha que deveria sentir como arquiteta.</p>
+      </div>
+
+      <p>Algumas instruções práticas:</p>
+      <ul>
+        <li>Reserve duas sessões de aproximadamente 45 minutos cada. O questionário está dividido em duas partes, e há uma pausa estruturada entre elas.</li>
+        <li>Faça num momento em que você esteja em paz. Não responda entre reuniões.</li>
+        <li>Se uma pergunta te travar por mais de um minuto, deixe em branco e siga. Volte depois.</li>
+        <li>Suas respostas são salvas automaticamente neste navegador. Pode fechar e voltar quando quiser.</li>
+        <li>Ao final, você baixa um arquivo com suas respostas para enviar ao IAsBlanc.</li>
+      </ul>
+
+      <div class="toc">
+        <h4>Estrutura</h4>
+        <div class="toc-session">Sessão 1 — Instinto e Olhar (~45 min)</div>
+        <div class="toc-item"><span class="num">Bloco 1</span><span class="title">Pré-aquecimento — instinto puro</span><span class="time">~5 min</span></div>
+        <div class="toc-item"><span class="num">Bloco 2</span><span class="title">Diagnóstico visual — pares de imagens</span><span class="time">~20 min</span></div>
+        <div class="toc-item"><span class="num">Bloco 3</span><span class="title">Vocabulário — palavras</span><span class="time">~10 min</span></div>
+        <div class="toc-item"><span class="num">Bloco 4</span><span class="title">Referências — quem você admira</span><span class="time">~10 min</span></div>
+        <div class="toc-pause">— pausa —</div>
+        <div class="toc-session">Sessão 2 — Prática e Direção (~45 min)</div>
+        <div class="toc-item"><span class="num">Bloco 5</span><span class="title">Cliente e processo</span><span class="time">~15 min</span></div>
+        <div class="toc-item"><span class="num">Bloco 6</span><span class="title">Materiais e elementos</span><span class="time">~15 min</span></div>
+        <div class="toc-item"><span class="num">Bloco 7</span><span class="title">Visão e desejo</span><span class="time">~15 min</span></div>
+      </div>
+
+      <div class="start-cta">
+        <button class="btn-primary" onclick="startQuestionnaire()">Começar →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCO 1 ============ -->
+  <section class="block" id="block-1" data-name="Bloco 1 — Pré-aquecimento">
+    <div class="block-header">
+      <div class="label">Sessão 1 · Bloco 1 de 7</div>
+      <h1>Pré-aquecimento</h1>
+      <p class="desc">Oito perguntas rápidas. Responda em até trinta segundos cada uma. Não pense — sinta.</p>
+    </div>
+    <div id="b1-questions"></div>
+  </section>
+
+  <!-- ============ BLOCO 2 ============ -->
+  <section class="block" id="block-2" data-name="Bloco 2 — Diagnóstico Visual">
+    <div class="block-header">
+      <div class="label">Sessão 1 · Bloco 2 de 7</div>
+      <h1>Diagnóstico Visual</h1>
+      <p class="desc">Quinze pares de imagens. Em cada par, escolha qual ambiente você gostaria de ter projetado — e diga, em uma linha, o que você traria do outro lado se pudesse.</p>
+    </div>
+    <div id="b2-pairs"></div>
+  </section>
+
+  <!-- ============ BLOCO 3 ============ -->
+  <section class="block" id="block-3" data-name="Bloco 3 — Vocabulário">
+    <div class="block-header">
+      <div class="label">Sessão 1 · Bloco 3 de 7</div>
+      <h1>Vocabulário</h1>
+      <p class="desc">Palavras importam. As palavras com que você descreve seu trabalho moldam o tipo de cliente que você atrai. Esse bloco define a paleta verbal da AG Mallorca.</p>
+    </div>
+    <div id="b3-questions"></div>
+  </section>
+
+  <!-- ============ BLOCO 4 ============ -->
+  <section class="block" id="block-4" data-name="Bloco 4 — Referências">
+    <div class="block-header">
+      <div class="label">Sessão 1 · Bloco 4 de 7</div>
+      <h1>Referências</h1>
+      <p class="desc">Repertório define autoria. Esse bloco mapeia quem te formou e quem você admira hoje — nem sempre são as mesmas pessoas.</p>
+    </div>
+    <div id="b4-questions"></div>
+  </section>
+
+  <!-- ============ PAUSA ============ -->
+  <section class="block" id="block-pause">
+    <div class="pause-screen">
+      <div class="overline">Fim da Sessão 1</div>
+      <h2>Pausa.</h2>
+      <p>Recomendamos esperar pelo menos 24 horas antes de iniciar a Sessão 2.</p>
+      <p><em>Dorme com as imagens. Volta quando estiver em paz de novo.</em></p>
+      <div style="margin-top:64px">
+        <button class="btn-secondary" onclick="downloadProgress()">Salvar progresso e fechar</button>
+        <div style="margin-top:24px">
+          <button class="btn-primary" onclick="goToBlock(5)">Continuar para Sessão 2 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCO 5 ============ -->
+  <section class="block" id="block-5" data-name="Bloco 5 — Cliente e Processo">
+    <div class="block-header">
+      <div class="label">Sessão 2 · Bloco 5 de 7</div>
+      <h1>Cliente e Processo</h1>
+      <p class="desc">Posicionamento não é só estética — é também o tipo de relação que você quer com cliente. Esse bloco mapeia o que te energiza e o que te esvazia profissionalmente.</p>
+    </div>
+    <div id="b5-questions"></div>
+  </section>
+
+  <!-- ============ BLOCO 6 ============ -->
+  <section class="block" id="block-6" data-name="Bloco 6 — Materiais">
+    <div class="block-header">
+      <div class="label">Sessão 2 · Bloco 6 de 7</div>
+      <h1>Materiais e Elementos</h1>
+      <p class="desc">Aqui construímos a biblioteca real da AG Mallorca. O que você AMA especificar, o que aceita, o que evita, o que recusa. Esse bloco vai virar diretamente o playbook de materiais do escritório.</p>
+    </div>
+    <div id="b6-questions"></div>
+  </section>
+
+  <!-- ============ BLOCO 7 ============ -->
+  <section class="block" id="block-7" data-name="Bloco 7 — Visão e Desejo">
+    <div class="block-header">
+      <div class="label">Sessão 2 · Bloco 7 de 7</div>
+      <h1>Visão e Desejo</h1>
+      <p class="desc">Bloco final. Aqui você desenha onde quer chegar — sem censura, sem realismo de mercado. Posicionamento bom é construído olhando para onde se quer ir, não para onde se está.</p>
+    </div>
+    <div id="b7-questions"></div>
+  </section>
+
+  <!-- ============ TELA FINAL ============ -->
+  <section class="block" id="block-final">
+    <div class="final-screen">
+      <div class="overline">Concluído</div>
+      <h2>Obrigado.</h2>
+      <p class="lead" style="font-size:17px;">Esse questionário não tem nota. Não tem resposta certa.</p>
+      <p class="lead" style="font-style:italic; font-size:20px;">Tem você.</p>
+
+      <div class="final-instructions">
+        <h4>Como enviar suas respostas</h4>
+        <p>1. Clique em <strong>Baixar respostas</strong> abaixo.</p>
+        <p>2. Um arquivo (.json) será salvo no seu computador ou celular.</p>
+        <p>3. Envie esse arquivo para o IAsBlanc (WhatsApp ou e-mail).</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" onclick="downloadFinalAnswers()">↓ Baixar respostas</button>
+        <button class="btn-secondary" onclick="reviewAnswers()">Revisar antes de baixar</button>
+      </div>
+
+      <p class="small" style="margin-top:48px">Suas respostas estão salvas neste navegador. Se quiser, pode voltar e ajustar antes de baixar.</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ NAV BAR ============ -->
+<div class="nav-bar" id="nav-bar">
+  <button class="btn-nav" id="btn-prev" onclick="prevBlock()">← Voltar</button>
+  <div class="progress-info">
+    <div id="progress-text">Bloco 1 de 7</div>
+    <div class="block-name" id="progress-name">Pré-aquecimento</div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar" style="width: 14%"></div></div>
+  </div>
+  <button class="btn-nav next" id="btn-next" onclick="nextBlock()">Avançar →</button>
+</div>
+
+<script>
+// =====================================================
+// DADOS DO QUESTIONÁRIO
+// =====================================================
+
+const PERGUNTAS_B1 = [
+  {
+    id: "1.1", text: "Qual destas atmosferas você gostaria de morar AGORA?", hint: "Escolha uma.", type: "radio",
+    options: [
+      "Casa de pedra mediterrânea com vista para o mar, persianas brancas, terraço aberto",
+      "Apartamento contemporâneo em Berlim, cimento queimado, mobiliário escultural, arte forte",
+      "Cottage no campo inglês, lareira acesa, lã, cerâmica, livros, chuva lá fora",
+      "Penthouse moderna em São Paulo, vidro do chão ao teto, mármore, vista da cidade",
+      "Riad em Marrakech, pátio interno com fonte, azulejos, sombras, calor seco",
+      "Cabana no Japão rural, madeira escura, tatame, jardim seco, simplicidade radical"
+    ]
+  },
+  {
+    id: "1.2", text: "Sua paleta favorita em casa, sem pensar:", hint: "Escolha uma.", type: "radio",
+    options: [
+      "Off-white, areia, terracota, madeira clara",
+      "Cinza chumbo, preto, branco, metais cromados",
+      "Verde-musgo, off-white, madeira escura, lã",
+      "Tons terrosos saturados — ocre, ferrugem, vinho, mostarda",
+      "Branco puro, vidro, aço, concreto aparente"
+    ],
+    other: true
+  },
+  {
+    id: "1.3", text: "Qual material você tocaria primeiro num showroom?", hint: "Escolha uma.", type: "radio",
+    options: ["Cal queimada áspera", "Mármore polido frio", "Madeira maciça com nó", "Vidro liso", "Linho cru", "Aço escovado"]
+  },
+  {
+    id: "1.4", text: "Que tipo de luz te emociona mais num ambiente?", hint: "Escolha uma.", type: "radio",
+    options: [
+      "Sol da tarde entrando rasante por uma janela alta, mostrando o pó no ar",
+      "LED linear embutido criando linha contínua no teto, controle perfeito de intensidade",
+      "Pendentes baixos sobre mesa de jantar, criando círculos de luz quente",
+      "Luz indireta atrás de marcenaria, banhando a parede em escala uniforme",
+      "Vela e abajur, luz pontual, escuridão ao redor"
+    ]
+  },
+  {
+    id: "1.5", text: "Que tipo de janela você quer numa casa sua?", hint: "Escolha uma.", type: "radio",
+    options: [
+      "Vidro do chão ao teto, sem caixilho aparente, máxima transparência",
+      "Janela em arco com peitoril largo onde dá pra sentar e olhar pra fora",
+      "Janela de guilhotina em madeira, com persianas internas",
+      "Pano de vidro com caixilho de aço preto industrial, estilo loft",
+      "Janela pequena recortada na parede de pedra, com vista controlada"
+    ]
+  },
+  {
+    id: "1.6", text: "Quando você pensa em 'casa que abraça', a imagem que vem na cabeça é:", hint: "Escreva em 2-3 linhas. Cena, ambiente, sensação. Sem teoria.", type: "textarea"
+  },
+  {
+    id: "1.7", text: "Você prefere uma cozinha:", hint: "Escolha uma.", type: "radio",
+    options: [
+      "Aberta, integrada, ilha grande, ponto social da casa",
+      "Semi-aberta, com bancada de passagem, mas com identidade própria",
+      "Fechada, recolhida, espaço de quem cozinha sério",
+      "Aberta para um pátio externo, indoor-outdoor"
+    ]
+  },
+  {
+    id: "1.8", text: "Numa sala de estar, o elemento que MAIS importa pra você é:", hint: "Escolha uma.", type: "radio",
+    options: [
+      "O sofá — tem que ser confortável e bonito ao mesmo tempo",
+      "A lareira ou ponto focal afetivo (não precisa ser lareira de fato)",
+      "A estante de livros e objetos pessoais",
+      "A vista pela janela",
+      "A iluminação",
+      "O tapete — define a alma do ambiente"
+    ]
+  }
+];
+
+const PARES_B2 = [
+  { n: 1, name: "Sala de Estar", file: "Par01_Sala", a: "Sala moderna paulistana — sofá veludo, mesa mármore preto, LED linear, paleta fria.", b: "Sala contemporânea-mediterrânea — sofá linho, madeira orgânica, abajures, paleta quente." },
+  { n: 2, name: "Cozinha", file: "Par02_Cozinha", a: "Marcenaria laqueada brilhante, ilha em mármore Calacatta, metais cromados.", b: "Marcenaria em madeira maciça, bancada em pedra rústica, metais envelhecidos." },
+  { n: 3, name: "Quarto de Casal", file: "Par03_Quarto", a: "Cabeceira estofada alta, marcenaria laqueada cinza, paleta cinza-marrom, LED indireto.", b: "Cabeceira em palhinha/rattan, têxteis em linho, abajures, paleta quente." },
+  { n: 4, name: "Banheiro", file: "Par04_Banheiro", a: "Porcelanato cinza chumbo, perfis pretos, vidro, metais pretos.", b: "Pedra calcária ou microcimento, madeira, metais envelhecidos, planta natural." },
+  { n: 5, name: "Sala de Jantar", file: "Par05_Jantar", a: "Mesa mármore preto polido, cadeiras estofadas escuras, lustre escultural moderno.", b: "Mesa madeira maciça vivida, cadeiras em palha, pendentes em cerâmica/vidro soprado." },
+  { n: 6, name: "Paleta de Cores", file: "Par06_Paleta", a: "Cinza chumbo, preto, branco gelo, toques de cromado/inox.", b: "Off-white, areia, terracota, madeira clara, verde-musgo." },
+  { n: 7, name: "Iluminação", file: "Par07_Iluminacao", a: "LED linear contínuo no teto, intensidade controlada, ambiente uniforme.", b: "Combinação de pendentes baixos, arandelas e abajures — luz pontual, sombras." },
+  { n: 8, name: "Piso", file: "Par08_Piso", a: "Porcelanato polido grande formato, cinza ou efeito mármore.", b: "Madeira maciça vivida, pedra calcária, taco antigo restaurado." },
+  { n: 9, name: "Parede Principal", file: "Par09_Parede", a: "Painel ripado em madeira escura ou laqueado cinza.", b: "Cal queimada, massa rústica artesanal, parede off-white com textura." },
+  { n: 10, name: "Têxteis e Estofados", file: "Par10_Texteis", a: "Veludo, couro, tecidos sintéticos escuros, capitonê.", b: "Linho cru, algodão, lã, bouclê, palha, juta." },
+  { n: 11, name: "Objetos Decorativos", file: "Par11_Objetos", a: "Curadoria 'galeria de design' — peças icônicas, esculturas, livros de arte.", b: "Objetos coletados em viagens, cerâmica artesanal, antiguidades misturadas." },
+  { n: 12, name: "Vegetação", file: "Par12_Vegetacao", a: "Plantas grandes pontuais como elemento decorativo.", b: "Vegetação integrada como parte da casa — jardim interno, pátio, vasos diversos." },
+  { n: 13, name: "Lareira / Ponto Focal", file: "Par13_Lareira", a: "Lareira de gás moderna em parede preta, sem moldura, linha fina contínua.", b: "Lareira tradicional em pedra ou cal, com moldura simples, lenha visível." },
+  { n: 14, name: "Home Office", file: "Par14_HomeOffice", a: "Mesa de mármore preto sobre base metálica, cadeira moderna, monitor centralizado.", b: "Escrivaninha em madeira maciça, cadeira em couro envelhecido ou linho, livros." },
+  { n: 15, name: "Fachada / Planta", file: "Par15_Fachada", a: "Volume contemporâneo, vidro, concreto, linhas retas, abertura controlada.", b: "Volume térreo branco com pátio interno, aberturas em arco, sombra e luz." }
+];
+
+const PALAVRAS_POS = [
+  "Acolhedor","Atmosférico","Autoral","Calmo","Cinematográfico","Contemporâneo",
+  "Convidativo","Cuidadoso","Discreto","Editorial","Elegante","Emocional",
+  "Funcional","Honesto","Humano","Íntimo","Luminoso","Luxuoso",
+  "Mediterrâneo","Moderno","Natural","Orgânico","Pertencente","Poético",
+  "Premium","Refinado","Refúgio","Refletido","Sensível","Sereno",
+  "Silencioso","Singular","Sofisticado","Sólido","Sustentável","Tátil",
+  "Tranquilo","Vivido","Quente","Texturizado"
+];
+
+const PALAVRAS_NEG = [
+  "Acessível","Barato","Básico","Bombado","Charmoso","Chique",
+  "Comercial","Conceitual","Cool","Disruptivo","Estiloso","Exclusivo",
+  "Exuberante","Fancy","Glamouroso","High-end","Hipster","Imponente",
+  "Industrial","Inovador","Instagramável","Jovem","Lifestyle","Luxuoso",
+  "Maximalista","Minimalista","Moderninho","Ostentação","Performático","Premium",
+  "Rústico","Sexy","Statement","Status","Sustentável","Tendência",
+  "Trendy","Único","Vanguardista","VIP"
+];
+
+const PERGUNTAS_B5 = [
+  { id: "5.1", text: "Pense num projeto que você fez e que te ENERGIZOU profundamente. Sem citar nome de cliente, descreva o que tinha esse projeto:", hint: "O que tinha de especial — no cliente, no briefing, na confiança, na liberdade? 3-4 linhas.", type: "textarea" },
+  { id: "5.2", text: "Pense num projeto que você fez e que te ESGOTOU. O que tinha esse projeto?", hint: "Mesmo formato — sem julgar o cliente, descreva o padrão. 3-4 linhas.", type: "textarea" },
+  { id: "5.3", text: "Em que momento do processo de um projeto você se sente MAIS você?", hint: "Escolha uma.", type: "radio",
+    options: ["Na primeira conversa com o cliente — entender quem ele é","No momento de criação do conceito — desenhar a alma da casa","No detalhamento técnico — resolver tecnicamente o que foi concebido","Na obra — ver tomando forma, decidir em campo","No styling final — fazer o ambiente respirar","Na entrega — ver o cliente reagindo ao espaço"] },
+  { id: "5.4", text: "Em que momento do processo você sente MAIS desconforto, atrito ou frustração?", hint: "Escolha uma. Sem culpa — é informação, não fraqueza.", type: "radio",
+    options: ["Reuniões comerciais e venda de projeto","Briefing — extrair do cliente o que ele realmente quer","Conceito — quando o cliente quer algo que você não acredita","Detalhamento técnico longo e repetitivo","Coordenação de obra — gestão de fornecedores","Decisões de orçamento e ajustes financeiros","Conflitos com cliente quando algo não sai como esperado"] },
+  { id: "5.5", text: "Quando o cliente traz uma referência de Pinterest/Instagram que você acha errada para a casa dele, qual seu reflexo natural?", hint: "Escolha uma. Honestamente.", type: "radio",
+    options: ["Faço o que ele quer — é a casa dele, ele decide","Tento adaptar a referência ao que eu acho que funciona melhor","Mostro o problema com clareza e proponho alternativa","Recuso e proponho algo completamente diferente","Depende muito do cliente e da referência"] },
+  { id: "5.6", text: "Você se vê mais como:", hint: "Escolha uma.", type: "radio",
+    options: ["Tradutora — pego o que o cliente é e traduzo em arquitetura","Curadora — escolho o melhor para esse cliente entre muitas opções","Autora — proponho minha visão e o cliente decide se aceita","Co-criadora — construo junto com o cliente, num diálogo aberto"], other: true },
+  { id: "5.7", text: "Qual o tamanho ideal de equipe da AG Mallorca daqui 5 anos?", hint: "Escolha uma.", type: "radio",
+    options: ["Eu (Gizelle) + 1-2 pessoas. Atelier pequeno, alta dedicação.","Eu + 3-5 pessoas. Pequeno, mas com mais capacidade.","8-12 pessoas. Escritório médio com várias frentes simultâneas.","Mais que 12. Escritório que escala.","Não sei ainda — preciso entender que tamanho serve ao trabalho que quero fazer"] },
+  { id: "5.8", text: "Quantos projetos simultaneamente é o IDEAL para a AG Mallorca?", hint: "Escolha uma.", type: "radio",
+    options: ["2-3 projetos — dedicação total a cada um","4-6 projetos — equilíbrio","7-10 projetos — fluxo, equipe maior necessária","Mais que 10 — operação mais industrial","Não sei — depende do tamanho de cada"] }
+];
+
+const PERGUNTAS_B7 = [
+  { id: "7.1", text: "Daqui a cinco anos, a AG Mallorca está onde? Que tipo de projeto está fazendo? Quantos? Em que cidade(s)? Como é o dia-a-dia dela?", hint: "Sem censura. 5-7 linhas.", type: "textarea" },
+  { id: "7.2", text: "Imagine um cliente dos sonhos batendo na porta amanhã. Quem é ele? Que projeto traz? Por que esse projeto?", hint: "Descreva o cliente, o briefing e por que ele te empolga. 4-5 linhas.", type: "textarea" },
+  { id: "7.3", text: "Que tipo de projeto você RECUSARIA hoje, mesmo se pagasse muito bem? Por quê?", hint: "3-4 linhas. Honestidade total.", type: "textarea" },
+  { id: "7.4", text: "Imagina que um cliente seu termina uma reforma com a AG Mallorca e, anos depois, recomenda você para um amigo. Como você quer que ele descreva o trabalho da AG Mallorca para esse amigo?", hint: "Uma frase, dita por ele. Você fica em silêncio na cena, só ouvindo.", type: "textarea" },
+  { id: "7.5", text: "Última pergunta. Se houvesse UMA coisa sobre a AG Mallorca que você gostaria que esse questionário fizesse ficar claro — algo que talvez não tenha aparecido nas perguntas acima — qual seria?", hint: "Espaço aberto. Use sem culpa.", type: "textarea" }
+];
+
+const MATERIAIS = [
+  { cat: "Madeira", items: ["Madeira maciça vivida (carvalho, cumaru, ipê)","Madeira laqueada brilhante","Marcenaria laminada (Eucatex, MDF revestido)","Madeira de demolição","Ripado de madeira escura no teto/parede"] },
+  { cat: "Pedra", items: ["Mármore Calacatta polido","Mármore preto Negresco/Marquinia polido","Pedra calcária bruta (travertino, hijau)","Quartzo industrializado (Silestone)","Cal queimada como acabamento de parede","Microcimento (cimento queimado)"] },
+  { cat: "Metal", items: ["Inox escovado","Cromado brilhante","Latão envelhecido","Aço corten","Ferro com pintura preta fosca","Bronze ou cobre envelhecido"] },
+  { cat: "Têxtil", items: ["Veludo","Linho cru natural","Couro novo brilhante","Couro envelhecido / vintage","Lã / bouclê","Palha trançada / rattan","Tecido sintético em cores vivas"] },
+  { cat: "Vidro e Transparência", items: ["Vidro do chão ao teto sem caixilho","Vidro com caixilho de aço preto industrial","Vidro fosco / canelado","Espelho como expansão de ambiente"] },
+  { cat: "Pisos", items: ["Porcelanato polido grande formato cinza","Porcelanato fosco areia/bege","Madeira clara natural","Madeira escura amendoada","Taco antigo restaurado","Pedra natural (calcária, basalto)","Cimento queimado"] },
+  { cat: "Iluminação", items: ["LED linear contínuo embutido no teto","Spots pontuais cênicos","Abajures de mesa","Arandelas de parede","Pendentes baixos sobre mesa","Velas decorativas / pontuais","Luminária Akari (papel) ou similar artesanal"] }
+];
+
+const PERGUNTAS_B4 = [
+  { id: "4.1.1.nome", text: "Escritório de arquitetura admirado #1 — Nome:", type: "text" },
+  { id: "4.1.1.razao", text: "Por quê?", type: "textarea" },
+  { id: "4.1.2.nome", text: "Escritório de arquitetura admirado #2 — Nome:", type: "text" },
+  { id: "4.1.2.razao", text: "Por quê?", type: "textarea" },
+  { id: "4.1.3.nome", text: "Escritório de arquitetura admirado #3 — Nome:", type: "text" },
+  { id: "4.1.3.razao", text: "Por quê?", type: "textarea" },
+  { id: "4.2.1", text: "Hotel/pousada que marcou seu olhar #1:", hint: "Nome e por quê (1-2 linhas).", type: "textarea" },
+  { id: "4.2.2", text: "Hotel/pousada que marcou seu olhar #2:", hint: "Nome e por quê (1-2 linhas).", type: "textarea" },
+  { id: "4.2.3", text: "Hotel/pousada que marcou seu olhar #3:", hint: "Nome e por quê (1-2 linhas).", type: "textarea" },
+  { id: "4.3", text: "Um filme em que a direção de arte ou cenografia te impressionou:", hint: "Não importa o gênero. Importa o que ficou.", type: "textarea" },
+  { id: "4.4", text: "Uma viagem em que uma cidade, vila ou casa entrou em você e mudou sua noção de morar:", hint: "Uma. A mais marcante. Onde foi e o que ficou.", type: "textarea" },
+  { id: "4.5", text: "Se a AG Mallorca tivesse um 'espírito-irmão' — uma marca de qualquer setor que opera em linguagem parecida com a que você quer — qual seria?", hint: "Uma marca. Pode ser de qualquer setor.", type: "textarea" }
+];
+
+// =====================================================
+// ESTADO E LÓGICA
+// =====================================================
+
+const STORAGE_KEY = "agmallorca_questionario_v1";
+let respostas = {};
+let currentBlock = 0; // 0 = capa
+const BLOCKS = ['cover', '1', '2', '3', '4', 'pause', '5', '6', '7', 'final'];
+
+// CARREGAR SE EXISTIR
+function loadRespostas() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      respostas = JSON.parse(saved);
+      console.log("Respostas carregadas:", Object.keys(respostas).length, "campos");
+    }
+  } catch(e) { console.error("Erro ao carregar:", e); }
+}
+
+function saveRespostas() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(respostas));
+    showAutosave();
+  } catch(e) { console.error("Erro ao salvar:", e); }
+}
+
+let autosaveTimer;
+function showAutosave() {
+  const el = document.getElementById('autosave');
+  el.classList.add('show');
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(() => el.classList.remove('show'), 1500);
+}
+
+function setResposta(id, value) {
+  respostas[id] = value;
+  saveRespostas();
+}
+
+// =====================================================
+// RENDERIZAÇÃO
+// =====================================================
+
+function renderRadioQuestion(q) {
+  let html = `<div class="question" data-q="${q.id}">
+    <div class="question-num">Pergunta ${q.id}</div>
+    <div class="question-text">${q.text}</div>
+    <div class="question-hint">${q.hint||''}</div>
+    <div class="options">`;
+  q.options.forEach((opt, i) => {
+    const checked = respostas[q.id] === opt ? 'checked' : '';
+    const sel = respostas[q.id] === opt ? 'selected' : '';
+    html += `<div class="option ${sel}" onclick="document.getElementById('${q.id}-opt-${i}').click()">
+      <input type="radio" name="${q.id}" id="${q.id}-opt-${i}" value="${escapeAttr(opt)}" ${checked} onchange="handleRadio('${q.id}', this)">
+      <label for="${q.id}-opt-${i}">${opt}</label>
+    </div>`;
+  });
+  if (q.other) {
+    const otherKey = q.id + '_outra';
+    const otherVal = respostas[otherKey] || '';
+    const checkedOther = respostas[q.id] === '__outra__' ? 'checked' : '';
+    const selOther = respostas[q.id] === '__outra__' ? 'selected' : '';
+    const showInput = respostas[q.id] === '__outra__' ? 'show' : '';
+    html += `<div class="option ${selOther}" onclick="document.getElementById('${q.id}-opt-outra').click()">
+      <input type="radio" name="${q.id}" id="${q.id}-opt-outra" value="__outra__" ${checkedOther} onchange="handleRadio('${q.id}', this)">
+      <label for="${q.id}-opt-outra">Outra — descreva:</label>
+    </div>
+    <div class="other-input ${showInput}" id="${q.id}-other-wrap">
+      <input type="text" placeholder="Descreva..." value="${escapeAttr(otherVal)}" oninput="setResposta('${otherKey}', this.value)">
+    </div>`;
+  }
+  html += `</div></div>`;
+  return html;
+}
+
+function renderTextarea(q) {
+  const val = respostas[q.id] || '';
+  return `<div class="question" data-q="${q.id}">
+    <div class="question-num">Pergunta ${q.id}</div>
+    <div class="question-text">${q.text}</div>
+    <div class="question-hint">${q.hint||''}</div>
+    <textarea placeholder="Sua resposta..." oninput="setResposta('${q.id}', this.value)">${escapeAttr(val)}</textarea>
+  </div>`;
+}
+
+function renderText(q) {
+  const val = respostas[q.id] || '';
+  return `<div class="question" data-q="${q.id}">
+    <div class="question-num">Pergunta ${q.id}</div>
+    <div class="question-text">${q.text}</div>
+    <div class="question-hint">${q.hint||''}</div>
+    <input type="text" placeholder="Sua resposta..." value="${escapeAttr(val)}" oninput="setResposta('${q.id}', this.value)">
+  </div>`;
+}
+
+function renderQuestions(arr) {
+  return arr.map(q => {
+    if (q.type === 'radio') return renderRadioQuestion(q);
+    if (q.type === 'textarea') return renderTextarea(q);
+    if (q.type === 'text') return renderText(q);
+    return '';
+  }).join('');
+}
+
+function handleRadio(id, el) {
+  setResposta(id, el.value);
+  // Atualizar visual
+  document.querySelectorAll(`input[name="${id}"]`).forEach(input => {
+    input.closest('.option').classList.toggle('selected', input.checked);
+  });
+  // Outra
+  const otherWrap = document.getElementById(id + '-other-wrap');
+  if (otherWrap) {
+    otherWrap.classList.toggle('show', el.value === '__outra__');
+  }
+}
+
+// PARES B2
+function renderPair(p) {
+  const choiceKey = `2.${p.n}.escolha`;
+  const reasonKey = `2.${p.n}.razao`;
+  const otherSideKey = `2.${p.n}.outro_lado`;
+  const choices = ['Lado A', 'Lado B', 'Nenhum dos dois', 'Os dois — uma síntese'];
+
+  let optionsHtml = '';
+  choices.forEach((c, i) => {
+    const checked = respostas[choiceKey] === c ? 'checked' : '';
+    const sel = respostas[choiceKey] === c ? 'selected' : '';
+    optionsHtml += `<div class="option ${sel}" onclick="document.getElementById('${choiceKey}-${i}').click()">
+      <input type="radio" name="${choiceKey}" id="${choiceKey}-${i}" value="${c}" ${checked} onchange="handleRadio('${choiceKey}', this)">
+      <label for="${choiceKey}-${i}">${c}</label>
+    </div>`;
+  });
+
+  return `<div class="pair">
+    <div class="pair-header">
+      <span class="pair-num">Par ${String(p.n).padStart(2,'0')}</span>
+      <span class="pair-title">${p.name}</span>
+    </div>
+    <div class="pair-images">
+      <div class="pair-side lado-a">
+        <span class="pair-tag">Lado A</span>
+        <img src="images/${p.file}_LadoA.jpg" alt="${p.name} — Lado A" loading="lazy">
+      </div>
+      <div class="pair-side lado-b">
+        <span class="pair-tag">Lado B</span>
+        <img src="images/${p.file}_LadoB.jpg" alt="${p.name} — Lado B" loading="lazy">
+      </div>
+    </div>
+    <div class="pair-desc-grid">
+      <div class="pair-desc">${p.a}</div>
+      <div class="pair-desc">${p.b}</div>
+    </div>
+    <div class="question-num" style="margin-top:24px">Pergunta 2.${p.n}</div>
+    <div class="question-hint">Qual você escolhe?</div>
+    <div class="options">${optionsHtml}</div>
+    <div style="margin-top:16px">
+      <div class="question-hint">Em uma linha — por quê?</div>
+      <textarea placeholder="Sua resposta..." oninput="setResposta('${reasonKey}', this.value)">${escapeAttr(respostas[reasonKey]||'')}</textarea>
+    </div>
+    <div style="margin-top:16px">
+      <div class="question-hint">O que você traria do lado que NÃO escolheu (opcional):</div>
+      <textarea placeholder="Opcional..." oninput="setResposta('${otherSideKey}', this.value)">${escapeAttr(respostas[otherSideKey]||'')}</textarea>
+    </div>
+  </div>`;
+}
+
+// BLOCO 3 — Vocabulário
+function renderVocabulario(id, words, maxSel) {
+  const key = `3.${id}`;
+  const selected = respostas[key] || [];
+  let html = `<div class="checkbox-grid">`;
+  words.forEach((w, i) => {
+    const checked = selected.includes(w) ? 'checked' : '';
+    html += `<div class="checkbox-item" onclick="document.getElementById('${key}-${i}').click()">
+      <input type="checkbox" id="${key}-${i}" value="${escapeAttr(w)}" ${checked} onchange="handleCheckbox('${key}', this, ${maxSel})">
+      <label for="${key}-${i}">${w}</label>
+    </div>`;
+  });
+  html += `</div><div class="checkbox-counter" id="${key}-counter">${selected.length} de ${maxSel} selecionadas</div>`;
+  return html;
+}
+
+function handleCheckbox(key, el, max) {
+  let arr = respostas[key] || [];
+  if (el.checked) {
+    if (arr.length >= max) {
+      el.checked = false;
+      const counter = document.getElementById(key + '-counter');
+      counter.classList.add('warning');
+      counter.textContent = `Máximo de ${max} atingido. Desmarque uma antes de adicionar.`;
+      setTimeout(() => {
+        counter.classList.remove('warning');
+        counter.textContent = `${(respostas[key]||[]).length} de ${max} selecionadas`;
+      }, 2000);
+      return;
+    }
+    arr.push(el.value);
+  } else {
+    arr = arr.filter(x => x !== el.value);
+  }
+  setResposta(key, arr);
+  document.getElementById(key + '-counter').textContent = `${arr.length} de ${max} selecionadas`;
+}
+
+// BLOCO 6 — Materiais
+function renderMateriais() {
+  let html = '';
+  MATERIAIS.forEach((cat, ci) => {
+    html += `<div class="material-cat-title">${cat.cat}</div>`;
+    html += `<table class="material-table">
+      <thead>
+        <tr>
+          <th>Material</th>
+          <th>AMO</th><th>GOSTO</th><th>ACEITO</th><th>EVITO</th><th>ODEIO</th>
+        </tr>
+      </thead>
+      <tbody>`;
+    cat.items.forEach((item, ii) => {
+      const key = `6.1.${ci}.${ii}`;
+      const escalas = ['AMO','GOSTO','ACEITO','EVITO','ODEIO'];
+      let row = `<tr><td>${item}</td>`;
+      escalas.forEach((esc, ei) => {
+        const checked = respostas[key] === esc ? 'checked' : '';
+        row += `<td><input type="radio" name="${key}" value="${esc}" ${checked} onchange="setResposta('${key}', '${esc}')"></td>`;
+      });
+      row += `</tr>`;
+      html += row;
+    });
+    html += `</tbody></table>`;
+  });
+
+  // 6.2 e 6.3
+  html += renderTextarea({ id: "6.2", text: "Existe algum material que você ainda não usa, mas gostaria muito de aprender a especificar bem?", hint: "Qual e por quê." });
+  html += renderTextarea({ id: "6.3", text: "Existe algum material que o mercado pede muito e que você gostaria de PARAR de usar?", hint: "Qual e por quê. Honestidade total aqui." });
+  return html;
+}
+
+// BLOCO 3 PERGUNTAS
+function renderBloco3() {
+  return `
+    <div class="question">
+      <div class="question-num">Pergunta 3.1</div>
+      <div class="question-text">Marque ATÉ 10 palavras que você quer que descrevam o trabalho da AG Mallorca:</div>
+      <div class="question-hint">Marque até 10. Não mais, não menos.</div>
+      ${renderVocabulario('1', PALAVRAS_POS, 10)}
+    </div>
+    <div class="question">
+      <div class="question-num">Pergunta 3.2</div>
+      <div class="question-text">Marque até 10 palavras que você quer que NÃO sejam associadas à AG Mallorca:</div>
+      <div class="question-hint">Marque até 10. Essas são palavras que repelem o cliente certo.</div>
+      ${renderVocabulario('2', PALAVRAS_NEG, 10)}
+    </div>
+    ${renderTextarea({ id: "3.3", text: "Se você tivesse que descrever a AG Mallorca em UMA frase, sem usar nenhuma das palavras dos blocos anteriores, o que diria?", hint: "Uma frase. Máximo duas linhas." })}
+  `;
+}
+
+// =====================================================
+// NAVEGAÇÃO
+// =====================================================
+
+function showBlock(idx) {
+  document.querySelectorAll('.block').forEach(b => b.classList.remove('active'));
+  const blockId = BLOCKS[idx];
+  document.getElementById('block-' + blockId).classList.add('active');
+  currentBlock = idx;
+  saveRespostas();
+  updateNav();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateNav() {
+  const navBar = document.getElementById('nav-bar');
+  if (currentBlock === 0 || BLOCKS[currentBlock] === 'final') {
+    navBar.classList.remove('active');
+    return;
+  }
+  navBar.classList.add('active');
+
+  const blockId = BLOCKS[currentBlock];
+  const blockEl = document.getElementById('block-' + blockId);
+  const name = blockEl.dataset.name || '';
+
+  let displayBlock = currentBlock;
+  // BLOCKS index: 0=cover, 1=b1, 2=b2, 3=b3, 4=b4, 5=pause, 6=b5, 7=b6, 8=b7, 9=final
+  const blockNumMap = {1:1, 2:2, 3:3, 4:4, 6:5, 7:6, 8:7};
+  if (blockId === 'pause') {
+    document.getElementById('progress-text').textContent = 'Fim da Sessão 1';
+    document.getElementById('progress-name').textContent = 'Pausa estruturada';
+  } else {
+    const num = blockNumMap[currentBlock];
+    document.getElementById('progress-text').textContent = `Bloco ${num} de 7`;
+    document.getElementById('progress-name').textContent = name.replace(/Bloco \d+ — /, '');
+  }
+
+  // progress bar: 100% / 7 blocks
+  const progressTotal = 7;
+  let progressCurrent = blockNumMap[currentBlock] || (blockId === 'pause' ? 4.5 : 0);
+  const pct = Math.min(100, (progressCurrent / progressTotal) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+
+  document.getElementById('btn-prev').disabled = currentBlock <= 1;
+  document.getElementById('btn-next').textContent = BLOCKS[currentBlock] === 'pause' ? 'Continuar →' :
+                                                     currentBlock === BLOCKS.length - 2 ? 'Finalizar →' : 'Avançar →';
+}
+
+function nextBlock() {
+  if (currentBlock < BLOCKS.length - 1) showBlock(currentBlock + 1);
+}
+
+function prevBlock() {
+  if (currentBlock > 0) showBlock(currentBlock - 1);
+}
+
+function goToBlock(num) {
+  // num = 1..7
+  const blockNumMap = {1:1, 2:2, 3:3, 4:4, 5:6, 6:7, 7:8};
+  showBlock(blockNumMap[num] || 1);
+}
+
+function startQuestionnaire() {
+  showBlock(1);
+}
+
+// =====================================================
+// DOWNLOAD / FINALIZAÇÃO
+// =====================================================
+
+function downloadFinalAnswers() {
+  const data = {
+    questionario: "AG Mallorca — Diagnóstico de Linguagem Visual",
+    respondente: "Gizelle",
+    data_inicio: respostas._meta_inicio || new Date().toISOString(),
+    data_final: new Date().toISOString(),
+    total_respostas: Object.keys(respostas).filter(k => !k.startsWith('_')).length,
+    respostas: respostas
+  };
+  const json = JSON.stringify(data, null, 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const dataStr = new Date().toISOString().split('T')[0];
+  a.href = url;
+  a.download = `ag_mallorca_respostas_${dataStr}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function downloadProgress() {
+  downloadFinalAnswers();
+}
+
+function reviewAnswers() {
+  goToBlock(1);
+}
+
+function escapeAttr(s) {
+  if (s === undefined || s === null) return '';
+  return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// =====================================================
+// INIT
+// =====================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadRespostas();
+  if (!respostas._meta_inicio) {
+    respostas._meta_inicio = new Date().toISOString();
+    saveRespostas();
+  }
+  document.getElementById('b1-questions').innerHTML = renderQuestions(PERGUNTAS_B1);
+  document.getElementById('b2-pairs').innerHTML = PARES_B2.map(renderPair).join('');
+  document.getElementById('b3-questions').innerHTML = renderBloco3();
+  document.getElementById('b4-questions').innerHTML = renderQuestions(PERGUNTAS_B4);
+  document.getElementById('b5-questions').innerHTML = renderQuestions(PERGUNTAS_B5);
+  document.getElementById('b6-questions').innerHTML = renderMateriais();
+  document.getElementById('b7-questions').innerHTML = renderQuestions(PERGUNTAS_B7);
+});
+</script>
+</body>
+</html>
